@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Game</title>
+    <link rel="stylesheet" href="stone.css">
+</head>
+<body>
+    <h1 id="title">Stone Paper Scissor</h1>
+    <div id="button">
+        <button id="stone" class="choice" onclick="
+            let userinput= 'stone';
+            let compinput=compChoice();
+            let finalResult;
+            console.log(`user choose the ${userinput}`);
+            console.log(`computer choose the ${compinput}`);
+            if(compinput==='stone') finalResult='draw';
+            else if(compinput==='paper') finalResult='computer win';
+            else if(compinput==='scissor') finalResult='user win';
+            let displayContain=document.querySelector('#display');
+            displayContain.innerHTML=`user choose the ${userinput}<br>computer choose the ${compinput}<br>${finalResult}`
+            scoreUpdate(finalResult);
+            let scoreContainer=document.querySelector('#userScore');
+            scoreContainer.innerHTML=user;
+            let compContainer=document.querySelector('#compScore');
+            compContainer.innerHTML=computer;
+            "></button>
+        <button id="paper" class="choice" onclick="
+            userinput= 'paper';
+            compinput=compChoice();
+            console.log(`user choose the ${userinput}`);
+            console.log(`computer choose the ${compinput}`);
+            if(compinput==='paper') finalResult='draw';
+            else if(compinput==='scissor') finalResult='computer win';
+            else if(compinput==='stone') finalResult='user win';
+            displayContain=document.querySelector('#display');
+            displayContain.innerHTML=`user choose the ${userinput}<br>computer choose the ${compinput}<br>${finalResult}`
+            scoreUpdate(finalResult);
+            scoreContainer=document.querySelector('#userScore');
+            scoreContainer.innerHTML=user;
+            compContainer=document.querySelector('#compScore');
+            compContainer.innerHTML=computer;
+            "></button>
+        <button id="scissor" class="choice" onclick="
+            userinput= 'scissor';
+            compinput=compChoice();
+            console.log(`user choose the ${userinput}`);
+            console.log(`computer choose the ${compinput}`);
+            if(compinput==='scissor') finalResult='draw';
+            else if(compinput==='stone') finalResult='computer win';
+            else if(compinput==='paper') finalResult='user win';
+            displayContain=document.querySelector('#display');
+            displayContain.innerHTML=`user choose the ${userinput}<br>computer choose the ${compinput}<br>${finalResult}`
+            scoreUpdate(finalResult);
+            scoreContainer=document.querySelector('#userScore');
+            scoreContainer.innerHTML=user;
+            compContainer=document.querySelector('#compScore');
+            compContainer.innerHTML=computer;
+            "><img src="scissor.png" class="scissor-img"></button>
+    </div>
+    <div id="display">
+    </div>
+    <div class="result">
+        <h2>you v/s computer</h2>
+        <div class="score">
+            <h2 id="userScore">0</h2>
+            <h2>-</h2>
+            <h2 id="compScore">0</h2>
+        </div>
+    </div>
+    <script>
+        let user=0;
+        let computer=0;
+        function compChoice(){
+            let compselect=Math.random()*3;
+            let compinput;
+            if(compselect>=0&&compselect<1) compinput='stone';
+            else if(compselect>=1&&compselect<2) compinput='paper';
+            else compinput='scissor';
+            return compinput;
+        }
+        function scoreUpdate(finalResult){
+            if(finalResult==='user win'){
+                user++;
+            }
+            else if(finalResult==='computer win'){
+                computer++;
+            }
+        }
+
+        
+        
+    </script>
+    
+</body>
+</html>
